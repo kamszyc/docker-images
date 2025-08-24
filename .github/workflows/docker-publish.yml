@@ -1,14 +1,12 @@
 name: Build & Publish All Images
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-    types: [closed]
+  schedule:
+    - cron: '0 6 * * 0'  # Every Sunday at 6:00 AM UTC
+  workflow_dispatch:  # Allow manual triggering
 
 jobs:
   build-and-push:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.merged == true)
     runs-on: ubuntu-latest
 
     permissions:
