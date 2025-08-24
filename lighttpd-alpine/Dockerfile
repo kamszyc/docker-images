@@ -1,6 +1,7 @@
 FROM alpine:latest
 
-RUN apk add --no-cache lighttpd
+RUN apk upgrade --no-cache && \
+    apk add --no-cache lighttpd
 
 VOLUME ["/var/www/localhost/htdocs"]
 EXPOSE 80
